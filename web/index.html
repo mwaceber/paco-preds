@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b201a">
+  <meta name="description" content="Paco Preds football forecasts, model evaluations and historical match data.">
+  <title>Paco Preds · Match centre</title>
+  <link rel="icon" href="/assets/paco.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell nav-shell">
+      <a class="wordmark" href="#matches" aria-label="Paco Preds home">
+        <img src="/assets/paco.svg" alt="" width="38" height="38">
+        <span>Paco <b>Preds</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#matches" data-nav="matches">Match centre</a>
+        <a href="#models" data-nav="models">Model lab</a>
+        <a href="#coverage" data-nav="coverage">Data coverage</a>
+      </nav>
+      <span class="local"><span class="local-mark" aria-hidden="true"></span>Local workspace</span>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="mast" class="hero" aria-labelledby="view-title">
+      <div class="shell hero-inner">
+        <div id="mast-kicker" class="kicker"><span class="rule"></span>Football intelligence</div>
+        <h1 id="view-title">Match centre</h1>
+        <p id="mast-description">Pre-match probabilities, match results and the evidence behind each forecast.</p>
+      </div>
+    </section>
+    <div class="shell" id="content" aria-busy="true">
+      <p class="state-message" role="status">Loading the local football archive…</p>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <span class="foot-brand">Paco Preds</span><span>Football intelligence</span><a href="#coverage">Sources and coverage</a>
+  </div></footer>
+  <div id="announcer" class="sr-only" aria-live="polite" role="status"></div>
+  <noscript><p class="state-message">Enable JavaScript to explore fixtures and model results.</p></noscript>
+</body>
+</html>
