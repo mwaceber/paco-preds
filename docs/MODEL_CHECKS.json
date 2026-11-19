@@ -1,0 +1,12 @@
+{
+  "version": "20261119T164357-10f1a2a2",
+  "markets": 19,
+  "candidate_market_pairs": 178,
+  "prospective": 32202,
+  "retrospective": 141611,
+  "champions_checked": 19,
+  "unavailable": [
+    "player_on_target_api",
+    "player_shots_api"
+  ]
+}
