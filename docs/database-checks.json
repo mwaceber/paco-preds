@@ -1,0 +1,572 @@
+[
+  {
+    "check": "analytics.builds",
+    "expected": 4,
+    "actual": 4,
+    "pass": true
+  },
+  {
+    "check": "analytics.calibration_bins",
+    "expected": 15,
+    "actual": 15,
+    "pass": true
+  },
+  {
+    "check": "analytics.evaluation_metrics",
+    "expected": 10,
+    "actual": 10,
+    "pass": true
+  },
+  {
+    "check": "analytics.evaluation_runs",
+    "expected": 1,
+    "actual": 1,
+    "pass": true
+  },
+  {
+    "check": "analytics.fixture_inputs",
+    "expected": 39178,
+    "actual": 39178,
+    "pass": true
+  },
+  {
+    "check": "analytics.form_windows",
+    "expected": 2,
+    "actual": 2,
+    "pass": true
+  },
+  {
+    "check": "analytics.player_form",
+    "expected": 17663,
+    "actual": 17663,
+    "pass": true
+  },
+  {
+    "check": "analytics.player_match_facts",
+    "expected": 821392,
+    "actual": 821392,
+    "pass": true
+  },
+  {
+    "check": "analytics.report_inputs",
+    "expected": 330392,
+    "actual": 330392,
+    "pass": true
+  },
+  {
+    "check": "analytics.scored_selections",
+    "expected": 5256,
+    "actual": 5256,
+    "pass": true
+  },
+  {
+    "check": "analytics.standings",
+    "expected": 204,
+    "actual": 204,
+    "pass": true
+  },
+  {
+    "check": "analytics.team_form",
+    "expected": 7776,
+    "actual": 7776,
+    "pass": true
+  },
+  {
+    "check": "analytics.team_match_facts",
+    "expected": 71052,
+    "actual": 71052,
+    "pass": true
+  },
+  {
+    "check": "features.definitions",
+    "expected": 1,
+    "actual": 1,
+    "pass": true
+  },
+  {
+    "check": "features.feature_sets",
+    "expected": 1,
+    "actual": 1,
+    "pass": true
+  },
+  {
+    "check": "features.feature_values",
+    "expected": 3202,
+    "actual": 3202,
+    "pass": true
+  },
+  {
+    "check": "features.input_evidence",
+    "expected": 3202,
+    "actual": 3202,
+    "pass": true
+  },
+  {
+    "check": "features.set_members",
+    "expected": 1,
+    "actual": 1,
+    "pass": true
+  },
+  {
+    "check": "features.snapshots",
+    "expected": 3202,
+    "actual": 3202,
+    "pass": true
+  },
+  {
+    "check": "features.training_examples",
+    "expected": 1752,
+    "actual": 1752,
+    "pass": true
+  },
+  {
+    "check": "football_core.competition_aliases",
+    "expected": 11,
+    "actual": 11,
+    "pass": true
+  },
+  {
+    "check": "football_core.competition_seasons",
+    "expected": 105,
+    "actual": 105,
+    "pass": true
+  },
+  {
+    "check": "football_core.competitions",
+    "expected": 10,
+    "actual": 10,
+    "pass": true
+  },
+  {
+    "check": "football_core.confederations",
+    "expected": 1,
+    "actual": 1,
+    "pass": true
+  },
+  {
+    "check": "football_core.countries",
+    "expected": 200,
+    "actual": 200,
+    "pass": true
+  },
+  {
+    "check": "football_core.external_entity_ids",
+    "expected": 40910,
+    "actual": 40910,
+    "pass": true
+  },
+  {
+    "check": "football_core.managers",
+    "expected": 1832,
+    "actual": 1832,
+    "pass": true
+  },
+  {
+    "check": "football_core.player_aliases",
+    "expected": 73154,
+    "actual": 73154,
+    "pass": true
+  },
+  {
+    "check": "football_core.player_position_assignments",
+    "expected": 22892,
+    "actual": 22892,
+    "pass": true
+  },
+  {
+    "check": "football_core.player_positions",
+    "expected": 14,
+    "actual": 14,
+    "pass": true
+  },
+  {
+    "check": "football_core.players",
+    "expected": 35130,
+    "actual": 35130,
+    "pass": true
+  },
+  {
+    "check": "football_core.referees",
+    "expected": 795,
+    "actual": 795,
+    "pass": true
+  },
+  {
+    "check": "football_core.seasons",
+    "expected": 11,
+    "actual": 11,
+    "pass": true
+  },
+  {
+    "check": "football_core.team_aliases",
+    "expected": 2033,
+    "actual": 2033,
+    "pass": true
+  },
+  {
+    "check": "football_core.team_competition_entries",
+    "expected": 4785,
+    "actual": 4785,
+    "pass": true
+  },
+  {
+    "check": "football_core.team_manager_appointments",
+    "expected": 3200,
+    "actual": 3200,
+    "pass": true
+  },
+  {
+    "check": "football_core.team_player_memberships",
+    "expected": 117471,
+    "actual": 117471,
+    "pass": true
+  },
+  {
+    "check": "football_core.team_venue_usage",
+    "expected": 4546,
+    "actual": 4546,
+    "pass": true
+  },
+  {
+    "check": "football_core.teams",
+    "expected": 786,
+    "actual": 786,
+    "pass": true
+  },
+  {
+    "check": "football_core.transfers",
+    "expected": 54079,
+    "actual": 54079,
+    "pass": true
+  },
+  {
+    "check": "football_core.venue_aliases",
+    "expected": 736,
+    "actual": 736,
+    "pass": true
+  },
+  {
+    "check": "football_core.venues",
+    "expected": 736,
+    "actual": 736,
+    "pass": true
+  },
+  {
+    "check": "market_data.bookmakers",
+    "expected": 14,
+    "actual": 14,
+    "pass": true
+  },
+  {
+    "check": "market_data.contracts",
+    "expected": 304633,
+    "actual": 304633,
+    "pass": true
+  },
+  {
+    "check": "market_data.market_definitions",
+    "expected": 8,
+    "actual": 8,
+    "pass": true
+  },
+  {
+    "check": "market_data.outcomes",
+    "expected": 300274,
+    "actual": 300274,
+    "pass": true
+  },
+  {
+    "check": "market_data.quote_snapshots",
+    "expected": 289844,
+    "actual": 289844,
+    "pass": true
+  },
+  {
+    "check": "market_data.quotes",
+    "expected": 834797,
+    "actual": 834797,
+    "pass": true
+  },
+  {
+    "check": "market_data.selections",
+    "expected": 642943,
+    "actual": 642943,
+    "pass": true
+  },
+  {
+    "check": "market_data.settlements",
+    "expected": 632770,
+    "actual": 632770,
+    "pass": true
+  },
+  {
+    "check": "match_data.appearances",
+    "expected": 807501,
+    "actual": 807501,
+    "pass": true
+  },
+  {
+    "check": "match_data.availability_updates",
+    "expected": 32038,
+    "actual": 32038,
+    "pass": true
+  },
+  {
+    "check": "match_data.event_actors",
+    "expected": 823123,
+    "actual": 823123,
+    "pass": true
+  },
+  {
+    "check": "match_data.events",
+    "expected": 515114,
+    "actual": 515114,
+    "pass": true
+  },
+  {
+    "check": "match_data.fixture_source_ids",
+    "expected": 90385,
+    "actual": 90385,
+    "pass": true
+  },
+  {
+    "check": "match_data.fixture_versions",
+    "expected": 36822,
+    "actual": 36822,
+    "pass": true
+  },
+  {
+    "check": "match_data.fixtures",
+    "expected": 34878,
+    "actual": 34878,
+    "pass": true
+  },
+  {
+    "check": "match_data.lineup_players",
+    "expected": 1263376,
+    "actual": 1263376,
+    "pass": true
+  },
+  {
+    "check": "match_data.match_reports",
+    "expected": 305331,
+    "actual": 305331,
+    "pass": true
+  },
+  {
+    "check": "match_data.official_assignments",
+    "expected": 31674,
+    "actual": 31674,
+    "pass": true
+  },
+  {
+    "check": "match_data.player_statistics",
+    "expected": 4182125,
+    "actual": 4182125,
+    "pass": true
+  },
+  {
+    "check": "match_data.scores",
+    "expected": 136037,
+    "actual": 136037,
+    "pass": true
+  },
+  {
+    "check": "match_data.stage_rules",
+    "expected": 367,
+    "actual": 367,
+    "pass": true
+  },
+  {
+    "check": "match_data.stat_definitions",
+    "expected": 14,
+    "actual": 14,
+    "pass": true
+  },
+  {
+    "check": "match_data.team_sheets",
+    "expected": 125895,
+    "actual": 125895,
+    "pass": true
+  },
+  {
+    "check": "match_data.team_statistics",
+    "expected": 296084,
+    "actual": 296084,
+    "pass": true
+  },
+  {
+    "check": "match_data.tie_decisions",
+    "expected": 647,
+    "actual": 647,
+    "pass": true
+  },
+  {
+    "check": "match_data.ties",
+    "expected": 2753,
+    "actual": 2753,
+    "pass": true
+  },
+  {
+    "check": "operations.core_assertions",
+    "expected": 57296,
+    "actual": 57296,
+    "pass": true
+  },
+  {
+    "check": "operations.coverage_audits",
+    "expected": 5690,
+    "actual": 5690,
+    "pass": true
+  },
+  {
+    "check": "operations.data_sources",
+    "expected": 16,
+    "actual": 16,
+    "pass": true
+  },
+  {
+    "check": "operations.dataset_documents",
+    "expected": 579,
+    "actual": 579,
+    "pass": true
+  },
+  {
+    "check": "operations.dataset_releases",
+    "expected": 4,
+    "actual": 4,
+    "pass": true
+  },
+  {
+    "check": "operations.deployment_events",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "operations.evidence",
+    "expected": 522485,
+    "actual": 522485,
+    "pass": true
+  },
+  {
+    "check": "operations.ingestion_runs",
+    "expected": 576,
+    "actual": 576,
+    "pass": true
+  },
+  {
+    "check": "operations.model_versions",
+    "expected": 2,
+    "actual": 2,
+    "pass": true
+  },
+  {
+    "check": "operations.quality_issues",
+    "expected": 421,
+    "actual": 421,
+    "pass": true
+  },
+  {
+    "check": "operations.raw_documents",
+    "expected": 576,
+    "actual": 576,
+    "pass": true
+  },
+  {
+    "check": "operations.service_metrics",
+    "expected": 8,
+    "actual": 8,
+    "pass": true
+  },
+  {
+    "check": "operations.source_policies",
+    "expected": 16,
+    "actual": 16,
+    "pass": true
+  },
+  {
+    "check": "operations.tracked_editions",
+    "expected": 105,
+    "actual": 105,
+    "pass": true
+  },
+  {
+    "check": "operations.training_runs",
+    "expected": 2,
+    "actual": 2,
+    "pass": true
+  },
+  {
+    "check": "predictions.distribution_bins",
+    "expected": 16850,
+    "actual": 16850,
+    "pass": true
+  },
+  {
+    "check": "predictions.forecasts",
+    "expected": 6102,
+    "actual": 6102,
+    "pass": true
+  },
+  {
+    "check": "predictions.inference_runs",
+    "expected": 2,
+    "actual": 2,
+    "pass": true
+  },
+  {
+    "check": "predictions.publication_events",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "predictions.selection_probabilities",
+    "expected": 30812,
+    "actual": 30812,
+    "pass": true
+  },
+  {
+    "check": "unique effective fixture IDs",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "two separate clubs",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "paired regulation scores",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "validated relational constraints",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "archived win distributions sum to one",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "active generation exists",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  },
+  {
+    "check": "issued distributions sum to one",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+  }
+]

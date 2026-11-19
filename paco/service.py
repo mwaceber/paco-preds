@@ -12,14 +12,23 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--port",type=int,default=8790)
     p.add_argument("--offline",action="store_true",help="Serve stored fixtures without polling providers")
+    p.add_argument("--with-player-feed",action="store_true",help="Add an explicitly configured API-Football account to the free feeds")
     args=p.parse_args()
+    if args.with_player_feed and not os.environ.get("PACO_APISPORTS_KEY"):
+        p.error("--with-player-feed requires PACO_APISPORTS_KEY")
     os.chdir(ROOT)
     if not 1<=args.port<=65535:
         p.error("Invalid port")
     # Refuse a duplicate launch before starting another scheduler.
     with socket.socket() as probe:
         probe.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-        probe.bind(("127.0.0.1",args.port))
+        try:
+            probe.bind(("127.0.0.1",args.port))
+        except OSError as err:
+            import errno
+            if err.errno==errno.EADDRINUSE:
+                raise SystemExit(f"Port {args.port} is in use. If Paco Preds is already running, open http://127.0.0.1:{args.port}. Choose --port to use a different port.") from None
+            raise
     RUNTIME.mkdir(mode=0o700,parents=True,exist_ok=True)
     subprocess.run([sys.executable,"-m","paco.bootstrap","start-db"],check=True)
     from .paths import dsn
@@ -31,7 +40,11 @@ def main():
     log=None
     if not args.offline:
         log=(RUNTIME/"feed.log").open("a")
-        worker=subprocess.Popen([sys.executable,"-u","-m","paco.feed","watch"],stdout=log,stderr=subprocess.STDOUT,
+        poll_args=[sys.executable,"-u","-m","paco.feed","watch"]
+        if args.with_player_feed:
+            for source in ("fd","of","xg","api"):
+                poll_args.extend(["--source",source])
+        worker=subprocess.Popen(poll_args,stdout=log,stderr=subprocess.STDOUT,
                                 start_new_session=True)
     print(f"Open http://127.0.0.1:{args.port}  |  Ctrl+C to stop",flush=True)
     try:

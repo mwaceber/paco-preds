@@ -50,3 +50,27 @@ class DatabaseAPITests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/monitoring").status_code,200)
         self.assertIn("Paco Preds",self.client.get("/").text)
         self.assertEqual(self.client.get("/data/release.zip").status_code,404)
+
+@unittest.skipUnless(os.getenv("PACO_TEST_DATABASE")=="1","requires populated PostgreSQL")
+class SettlementIntegrationTest(unittest.TestCase):
+    def test_retry_does_not_change_issued_prediction(self):
+        from psycopg import connect
+        from psycopg.rows import dict_row
+        from psycopg.types.json import Jsonb
+        from paco.db import dsn
+        from paco.settle import run
+        from uuid import uuid4
+        with connect(dsn(),row_factory=dict_row) as c:
+            with c.transaction(force_rollback=True):
+                tag="test-"+uuid4().hex
+                c.execute("insert into paco.model_runs(version,generated_at,evaluation) values (%s,now(),'{}')",(tag,))
+                f={"fixture_id":2697986,"market":"1X2","mode":"pre_match","probabilities":{"home":.40,"draw":.35,"away":.25}}
+                key=c.execute("""insert into paco.forecast(version,fixture_id,market,subject_kind,issued_at,details)
+                            values(%s,2697986,'1X2','match','2016-08-13 12:00+00',%s) returning id""",(tag,Jsonb(f))).fetchone()["id"]
+                run(c)
+                run(c)
+                actual=c.execute("select observed_label,log_loss from paco.settlement where forecast_id=%s",(key,)).fetchall()
+                self.assertEqual(len(actual),1)
+                self.assertEqual(actual[0]["observed_label"],"away")
+                self.assertAlmostEqual(actual[0]["log_loss"],1.3862943611)
+                self.assertEqual(c.execute("select details from paco.forecast where id=%s",(key,)).fetchone()["details"],f)

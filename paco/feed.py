@@ -139,7 +139,7 @@ def cycle(conn,args):
     year=args.season or today.year-(today.month<7)
     if year<2016 or year>today.year+1: raise ValueError("season outside project coverage")
     comps=args.competition or list(COMPETITIONS)
-    sources=args.source or list(SOURCES)
+    sources=args.source or ["fd","of","xg"]
     key=os.environ.get("PACO_APISPORTS_KEY")
     if args.source==["api"] and not key and args.action!="replay": raise ValueError("PACO_APISPORTS_KEY is required for this adapter")
     conn.execute("UPDATE paco_feed.run SET status='failed',error='interrupted before completion',finished_at=clock_timestamp() WHERE status='running'")
