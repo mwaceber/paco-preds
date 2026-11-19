@@ -1,0 +1,11 @@
+.venv/
+runtime/
+data/*.zip
+artifacts/
+backups/
+*.pyc
+__pycache__/
+.env
+catboost_info/
+.coverage
+.pytest_cache/
