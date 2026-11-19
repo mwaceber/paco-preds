@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+if [[ ! -x .venv/bin/python ]]; then
+  py="${PACO_PYTHON:-python3.12}"
+  bundled="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+  if ! command -v "$py" >/dev/null && [[ -z "${PACO_PYTHON:-}" && -x "$bundled" ]]; then py="$bundled"; fi
+  if ! command -v "$py" >/dev/null; then
+    echo "Python 3.12 with venv support is required. Set PACO_PYTHON to its executable." >&2
+    exit 1
+  fi
+  "$py" -m venv .venv
+fi
+.venv/bin/python -m pip install --disable-pip-version-check -r requirements-lock.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m paco.bootstrap
+.venv/bin/python -m paco.feed init
+if [[ -f artifacts/feed/feed-2026-11-19.zip ]]; then
+  .venv/bin/python -m paco.feed_snapshot restore
+fi
+state="$(.venv/bin/python -c 'from paco.paths import RUNTIME; print(RUNTIME)')"
+if [[ ! -e "$state/model/current" && -d artifacts/model ]]; then
+  .venv/bin/python -m paco.bundle restore
+fi
+if [[ -e "$state/model/current" ]]; then
+  .venv/bin/python -m paco.registry --directory "$state/model/current"
+else
+  scripts/refresh-models
+fi

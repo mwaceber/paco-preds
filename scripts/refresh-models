@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+py="${PACO_PYTHON:-$PWD/.venv/bin/python}"
+state="$("$py" -c 'from paco.paths import RUNTIME; print(RUNTIME)')"
+mkdir -p "$state/model" "$state/matplotlib"
+export MPLCONFIGDIR="$state/matplotlib"
+exec 9>"$state/refresh.lock"
+flock 9
+"$py" -m paco.overlay
+"$py" -m paco.settle
+extra=()
+if [[ "$#" -gt 0 && "$1" == --score-only ]]; then extra+=(--score-only); shift; fi
+"$py" -m paco.model_train --release "$state/release" --output "$state/model" --updates "$state/updates.csv" --player-updates "$state/player_updates.csv" "${extra[@]}" "$@"
+if [[ "${extra[0]:-}" == --score-only ]]; then
+  "$py" -m paco.registry --directory "$state/model/current" --without-replay
+else
+  "$py" -m paco.registry --directory "$state/model/current"
+fi

@@ -4,7 +4,6 @@ import fcntl
 import hashlib
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -52,7 +51,11 @@ def cluster(stop=False):
             with (staging / "postgresql.conf").open("a") as conf:
                 conf.write(f"\nlisten_addresses = ''\nunix_socket_directories = '{SOCKET}'\nport = {PORT}\ntimezone = 'UTC'\n")
             staging.rename(PGDATA)
-    active = subprocess.run([ctl, "-D", PGDATA, "status"], stdout=subprocess.DEVNULL).returncode == 0
+    active = subprocess.run(["pg_isready","-q","-h",str(SOCKET),"-p",str(PORT)]).returncode == 0
+    if active and not stop:
+        actual=command("psql","-XAt","-h",SOCKET,"-p",PORT,"-d","postgres","-c","show data_directory",capture=True).stdout.strip()
+        if Path(actual).resolve()!=PGDATA.resolve():
+            raise SystemExit("The project socket belongs to a different database cluster.")
     if stop:
         if active:
             command(ctl, "-D", PGDATA, "-m", "fast", "-w", "stop")

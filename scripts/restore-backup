@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Restore to an operator-supplied NEW empty database and NEW runtime artifact folder.
+set -euo pipefail
+if [[ $# != 3 ]]; then
+  echo "Use scripts/restore-backup BACKUP_FOLDER EMPTY_DATABASE_DSN NEW_ARTIFACT_FOLDER" >&2
+  exit 2
+fi
+backup="$(realpath "$1")"
+conn="$2"
+target="$3"
+test -f "$backup/VERIFIED"
+(cd "$backup" && sha256sum -c CHECKSUMS)
+if [[ "$(psql -XAt --dbname="$conn" -v ON_ERROR_STOP=1 -c "select count(*) from pg_namespace where nspname not in ('public','information_schema') and nspname not like 'pg_%'")" != 0 ]] ||
+   [[ "$(psql -XAt --dbname="$conn" -v ON_ERROR_STOP=1 -c "select count(*) from pg_class where relnamespace='public'::regnamespace")" != 0 ]]; then
+  echo "The target database must be empty." >&2
+  exit 1
+fi
+mkdir -m 700 "$target"
+pg_restore --single-transaction --no-owner --no-acl --exit-on-error --dbname="$conn" "$backup/database.dump"
+tar -xzf "$backup/model-and-feeds.tgz" -C "$target"
+echo "Restored PostgreSQL data and model/feed history into the supplied destinations."
