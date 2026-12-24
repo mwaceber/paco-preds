@@ -221,3 +221,15 @@ details.more {margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--line)
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Compact, task-first workspace header. Original product logo and components retained. */
+.demo-status {display:flex;justify-content:space-between;align-items:center;gap:.65rem;padding:.6rem 0;color:var(--muted);font-size:.78rem;line-height:1.4}
+.demo-status b {color:var(--dark)}
+.demo-status a {color:var(--dark);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.hero {background-image:none;background-color:transparent;color:var(--dark);border-bottom:1px solid var(--line)}
+.hero .kicker {color:#46683a;letter-spacing:.10em;font-size:.68rem}
+.hero .rule {background:#69954a;width:18px;height:2px}
+.hero .hero-inner,.hero.compact .hero-inner,.hero:not(.compact) .hero-inner {min-height:0;padding-block:.9rem 1.1rem}
+.hero h1,.hero.compact h1 {font-size:clamp(1.6rem,3vw,2.7rem);margin:.35rem 0;letter-spacing:-.04em}
+.hero p {color:var(--muted);font-size:.9rem;max-width:100%}
+@media(max-width:560px){.demo-status{font-size:.7rem;align-items:flex-start}.demo-status a{font-size:.7rem}.hero .hero-inner,.hero.compact .hero-inner,.hero:not(.compact) .hero-inner{padding-block:.55rem .85rem}}

@@ -65,10 +65,10 @@ let filters={status:"scheduled",competition:"",season:"",q:"",page:1};
 let detailTab="forecast", reportMarket="",reportCandidate="",coverageLeague="",coverageSeason="";
 async function getJSON(path) { return demoJSON(path); }
 const navTitles={
-  matches:["Match centre","Football intelligence","Pre-match probabilities, match results and the evidence behind each forecast."],
+  matches:["Match centre","Football intelligence","Fixtures, match analysis and forecast records."],
   fixture:["Fixture analysis","Match centre",""],
-  models:["Model lab","Forecast evaluation","Compare candidate models on later fixtures and inspect the metric used for each market."],
-  coverage:["Data coverage","Football archive","Explore competition coverage, source records and gaps in the historical data."]
+  models:["Model lab","Forecast evaluation","Candidate models and evaluation metrics."],
+  coverage:["Data coverage","Football archive","Competition and season coverage."]
 };
 function setHeader(kind,title,description) {
   const [heading,kicker,desc]=navTitles[kind];
@@ -460,7 +460,7 @@ async function route() {
   const token=++routeID;clearTimeout(scheduleTimer);
   const [path,qs=""]=location.hash.replace(/^#/,"").split("?"),parts=path.split("/");
   active=["fixture","models","coverage"].includes(parts[0])?parts[0]:"matches";
-  currentDetail=null;content.setAttribute("aria-busy","true");content.innerHTML=loading("Loading sample archive…");setHeader(active);
+  currentDetail=null;content.setAttribute("aria-busy","true");content.innerHTML=loading("Loading workspace…");setHeader(active);
   try {
     if(!overview)overview=await getJSON("/api/overview");
     if(token!==routeID)return;
