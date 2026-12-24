@@ -58,7 +58,7 @@ function selectField(id,label,items,selected,any) {
 function errorBox(text,action="retry",heading="Couldn’t load this view") {
   return '<div class="error-box" role="alert"><h3>'+esc(heading)+'</h3><p>'+esc(text)+'</p><button class="btn" data-action="'+esc(action)+'">'+svg("refresh")+'Try again</button></div>';
 }
-const loading = message => '<p class="state-message" role="status">'+esc(message)+'</p>';
+const loading = message => {const pending=message.startsWith("Loading ");return '<p class="state-message'+(pending?' brand-pending':'')+'" role="status">'+(pending?'<img src="./assets/paco.svg" alt="" width="24" height="24">':'')+esc(message)+'</p>';};
 let overview=null, routeID=0, listID=0, active="matches", currentDetail=null;
 let scheduleTimer=null, returnHash="#matches", modelPayload=null, coveragePayload=null, monitoringPayload=null;
 let filters={status:"scheduled",competition:"",season:"",q:"",page:1};

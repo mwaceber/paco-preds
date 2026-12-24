@@ -233,3 +233,16 @@ details.more {margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--line)
 .hero h1,.hero.compact h1 {font-size:clamp(1.6rem,3vw,2.7rem);margin:.35rem 0;letter-spacing:-.04em}
 .hero p {color:var(--muted);font-size:.9rem;max-width:100%}
 @media(max-width:560px){.demo-status{font-size:.7rem;align-items:flex-start}.demo-status a{font-size:.7rem}.hero .hero-inner,.hero.compact .hero-inner,.hero:not(.compact) .hero-inner{padding-block:.55rem .85rem}}
+
+/* Preserve the real Poco brand mark; animate only the mark, never a blocking overlay. */
+.brand-pending {display:flex;align-items:center;justify-content:center;gap:.6rem}
+.brand-pending img {width:24px;height:24px;flex:none}
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark img {animation:brand-rock 800ms cubic-bezier(.34,.04,.3,1) both;transform-origin:center;backface-visibility:visible}
+  .brand-pending img {animation:brand-rock 850ms ease-in-out infinite;transform-origin:center;backface-visibility:visible}
+  @keyframes brand-rock {
+    0%,100% {transform:perspective(150px) rotateY(0) rotateZ(0)}
+    25% {transform:perspective(150px) rotateY(-34deg) rotateZ(-5deg) scale(.95)}
+    68% {transform:perspective(150px) rotateY(30deg) rotateZ(4deg) scale(1.02)}
+  }
+}
